@@ -6,6 +6,7 @@ Usage:  python ask.py "How do I add a YouTube video?"
 from __future__ import annotations
 
 import sys
+import time
 
 from config import load_config
 
@@ -42,6 +43,31 @@ def sources_from(response, limit: int = 3) -> list[tuple[str, str]]:
     return out[:limit]
 
 
+RETRYABLE = {429, 500, 503, 504}  # rate limited / model overloaded: worth another try
+
+
+def generate(client, models: list[str], question: str, config, attempts: int = 3):
+    """Try each model in turn; retry transient errors with backoff. Returns (model, response)."""
+    from google.genai import errors
+
+    last_error: Exception | None = None
+    for model in models:
+        for attempt in range(1, attempts + 1):
+            try:
+                return model, client.models.generate_content(model=model, contents=question, config=config)
+            except errors.APIError as exc:
+                last_error = exc
+                if exc.code not in RETRYABLE and exc.code != 404:
+                    raise
+                if exc.code == 404 or attempt == attempts:  # model retired or still busy: next model
+                    print(f"[{model}] {exc.code} {exc.status}, trying next model", file=sys.stderr)
+                    break
+                wait = 2**attempt
+                print(f"[{model}] {exc.code} {exc.status}, retrying in {wait}s", file=sys.stderr)
+                time.sleep(wait)
+    raise SystemExit(f"All models failed, last error: {last_error}")
+
+
 def ask(question: str) -> None:
     from google import genai
     from google.genai import types
@@ -49,21 +75,19 @@ def ask(question: str) -> None:
     cfg = load_config()
     client = genai.Client(api_key=cfg.gemini_api_key)
     store = find_store(client, cfg.store_display_name, cfg.store_name)
-    response = client.models.generate_content(
-        model=cfg.model,
-        contents=question,
-        config=types.GenerateContentConfig(
-            system_instruction=SYSTEM_PROMPT,
-            tools=[types.Tool(file_search=types.FileSearch(file_search_store_names=[store]))],
-        ),
+    config = types.GenerateContentConfig(
+        system_instruction=SYSTEM_PROMPT,
+        tools=[types.Tool(file_search=types.FileSearch(file_search_store_names=[store]))],
     )
-    print(f"Q: {question}\n")
+    models = [cfg.model] + [m for m in cfg.fallback_models if m != cfg.model]
+    model, response = generate(client, models, question, config)
+    print(f"Q: {question}   (model: {model})\n")
     print(response.text or "(no answer)")
     sources = sources_from(response)
-    if sources:
-        print("\nRetrieved from:")
-        for title, url in sources:
-            print(f"  - {title}  {url}")
+    if sources:  # grounded sources, so every reply carries citations even if the model omits them
+        print("\nSources:")
+        for _, url in sources:
+            print(f"Article URL: {url}")
 
 
 if __name__ == "__main__":

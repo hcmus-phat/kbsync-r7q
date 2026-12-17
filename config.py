@@ -17,6 +17,7 @@ class Config:
     store_name: str  # optional explicit "fileSearchStores/..." override
     store_display_name: str
     model: str
+    fallback_models: list[str]
     zendesk_base_url: str
     zendesk_locale: str
     max_articles: int
@@ -32,6 +33,8 @@ def load_config() -> Config:
         store_name=os.getenv("GEMINI_FILE_SEARCH_STORE", "").strip(),
         store_display_name=os.getenv("GEMINI_STORE_DISPLAY_NAME", "optibot-kb").strip(),
         model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip(),
+        fallback_models=[m.strip() for m in os.getenv(
+            "GEMINI_FALLBACK_MODELS", "gemini-3.1-flash-lite,gemini-3.6-flash").split(",") if m.strip()],
         zendesk_base_url=os.getenv("ZENDESK_BASE_URL", "https://support.optisigns.com").rstrip("/"),
         zendesk_locale=os.getenv("ZENDESK_LOCALE", "en-us").strip(),
         max_articles=int(os.getenv("MAX_ARTICLES", "0") or 0),

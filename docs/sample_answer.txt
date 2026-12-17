@@ -1,15 +1,15 @@
-Q: How do I add a YouTube video?
+Q: How do I add a YouTube video?   (model: gemini-3.5-flash-lite)
 
-To add and display a YouTube video on OptiSigns, follow these steps:
+To add a YouTube video to your OptiSigns account, follow these steps:
 
-* Go to your OptiSigns portal, navigate to **Files/Assets**, and click on **App**.
+* Go to your OptiSigns portal and navigate to **Files/Assets**, then click **Apps**.
 * Select the **YouTube** app.
-* Give your asset a name and paste the public or unlisted YouTube video or Short URL into the **URL** field.
-* Configure any optional settings like **Display Options** (Caption/Mute) or **Playback Options** (Start At/End At), then click **Save**.
-* Deploy the saved YouTube asset to your screen by editing the screen settings, choosing **Asset** under Content Type, selecting your YouTube app, and clicking **Save**.
+* Give your app a name and paste the public or unlisted YouTube video or Short URL into the link field.
+* Configure any optional settings, such as **Display Options** (Captions, Mute) or **Playback Options** (Start At, End At).
+* Click **Save** to store the asset in your **Files/Assets**, and then deploy it to your screens or playlists.
 
-For detailed information and troubleshooting, read the full guide: [How to Use YouTube with OptiSigns](https://support.optisigns.com/hc/en-us/articles/360051014713-How-to-Use-YouTube-with-OptiSigns).
+For more details, check out the full guide here: [How to Use YouTube with OptiSigns](https://support.optisigns.com/hc/en-us/articles/360051014713-How-to-Use-YouTube-with-OptiSigns).
 
-Retrieved from:
-  - 360051014713-how-to-use-youtube-with-optisigns.md  https://support.optisigns.com/hc/en-us/articles/360051014713-How-to-Use-YouTube-with-OptiSigns
-  - 360060202914-how-to-use-youtube-channel-with-optisigns.md  https://support.optisigns.com/hc/en-us/articles/360060202914-How-to-use-YouTube-Channel-with-OptiSigns
+Sources:
+Article URL: https://support.optisigns.com/hc/en-us/articles/360060202914-How-to-use-YouTube-Channel-with-OptiSigns
+Article URL: https://support.optisigns.com/hc/en-us/articles/360051014713-How-to-Use-YouTube-with-OptiSigns
