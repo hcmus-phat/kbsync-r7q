@@ -26,7 +26,7 @@ def write_markdown(articles, out_dir: Path) -> int:
     for a in articles:
         name = article_filename(a.id, a.title)
         wanted.add(name)
-        (out_dir / name).write_text(article_to_markdown(a.title, a.body, a.html_url, a.updated_at), encoding="utf-8")
+        (out_dir / name).write_text(article_to_markdown(a.title, a.body, a.html_url, a.updated_at), encoding="utf-8", newline="\n")
     for stale in out_dir.glob("*.md"):  # articles removed upstream (or renamed)
         if stale.name not in wanted:
             stale.unlink()
@@ -70,7 +70,7 @@ def run() -> int:
         "store_failed_documents": stats["failed"],
         "duration_s": round(time.monotonic() - started, 1),
     }
-    Path("last_run.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    Path("last_run.json").write_text(json.dumps(summary, indent=2), encoding="utf-8", newline="\n")
     log.info(
         "RUN SUMMARY added=%d updated=%d skipped=%d deleted=%d failed=%d | embedded files=%d chunks~%d "
         "| store active=%d failed=%d | %.0fs",
