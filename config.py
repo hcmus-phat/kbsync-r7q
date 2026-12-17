@@ -31,7 +31,7 @@ def load_config() -> Config:
         gemini_api_key=os.getenv("GEMINI_API_KEY") or os.getenv("API_KEY") or "",
         store_name=os.getenv("GEMINI_FILE_SEARCH_STORE", "").strip(),
         store_display_name=os.getenv("GEMINI_STORE_DISPLAY_NAME", "optibot-kb").strip(),
-        model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash-lite").strip(),
+        model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip(),
         zendesk_base_url=os.getenv("ZENDESK_BASE_URL", "https://support.optisigns.com").rstrip("/"),
         zendesk_locale=os.getenv("ZENDESK_LOCALE", "en-us").strip(),
         max_articles=int(os.getenv("MAX_ARTICLES", "0") or 0),
