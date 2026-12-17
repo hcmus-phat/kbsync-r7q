@@ -1,0 +1,13 @@
+.env
+.venv/
+venv/
+.git/
+__pycache__/
+.pytest_cache/
+articles/
+logs/
+docs/
+tests/
+last_run.json
+PLAN.md
+*.pdf
