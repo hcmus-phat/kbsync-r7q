@@ -18,7 +18,7 @@ pip install -r requirements-dev.txt
 python main.py                                  # scrape → articles/*.md → sync store, then exit
 python ask.py "How do I add a YouTube video?"   # ask OptiBot (retries, falls back to other models)
 pip install -r requirements-web.txt && python web.py   # chat UI on http://127.0.0.1:8000 (local only)
-pytest                                          # 36 offline unit tests
+pytest                                          # 38 offline unit tests
 
 docker build -t kb-sync .
 docker run --rm -e API_KEY=... kb-sync main.py  # runs once, exits 0
@@ -37,8 +37,8 @@ docker run --rm -e API_KEY=... kb-sync main.py  # runs once, exits 0
   Each file is `<article-id>-<slug>.md` and starts with `# Title`, `Article URL:` and `Last updated:`.
 - **Delta:** no database. Each document in the store carries `article_id` + `content_hash` (SHA-256 of the
   Markdown) as custom metadata. A run lists the store and compares: new → upload, hash changed → upload new
-  then delete old, same → skip, gone upstream → delete. Content hashes (not `updated_at`) avoid
-  re-uploading articles whose timestamp moved but whose text did not.
+  then delete old, same → skip, gone upstream → delete. Content hashes, plus Zendesk's `edited_at`
+  (not `updated_at`, which also moves on metadata-only changes) in the header, avoid re-uploading unchanged text.
 - **Chunking:** File Search's whitespace chunker, **300 words per chunk, 40 words overlap**. Help articles
   are short step-by-step sections; ~300 words holds one or two steps with their heading, which keeps
   retrieval precise, and the overlap avoids cutting a step in half. Because this chunker counts
@@ -50,7 +50,8 @@ docker run --rm -e API_KEY=... kb-sync main.py  # runs once, exits 0
 
 DigitalOcean App Platform **scheduled job** built from this Dockerfile, cron `0 2 * * *`
 (Asia/Ho_Chi_Minh), `GEMINI_API_KEY` set as an encrypted env var.
-Logs: _link added after the first scheduled run_ · first full sync: [`logs/first_full_run.txt`](logs/first_full_run.txt)
+Latest scheduled run on DigitalOcean: [`logs/do_scheduled_run_2026-12-18.txt`](logs/do_scheduled_run_2026-12-18.txt)
+(DO logs need a login, so the run log is copied here) · first full sync: [`logs/first_full_run.txt`](logs/first_full_run.txt)
 
 ## Sample answer
 
