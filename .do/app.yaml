@@ -1,0 +1,21 @@
+# DigitalOcean App Platform spec: one scheduled job, built from the Dockerfile in this repo.
+# GEMINI_API_KEY is a SECRET: set its value in the DO dashboard, never here.
+name: kbsync
+region: sgp
+jobs:
+  - name: kb-sync
+    kind: SCHEDULED
+    schedule:
+      cron: "0 2 * * *"          # once a day, 02:00
+      time_zone: Asia/Ho_Chi_Minh
+    github:
+      repo: hcmus-phat/kbsync-r7q
+      branch: main
+      deploy_on_push: true
+    dockerfile_path: Dockerfile
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    instance_count: 1
+    envs:
+      - key: GEMINI_API_KEY
+        scope: RUN_TIME
+        type: SECRET
