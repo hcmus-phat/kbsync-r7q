@@ -1,8 +1,8 @@
 # kb-sync: Help Center → Markdown → Gemini File Search
 
 Scrapes the OptiSigns Help Center (Zendesk API), converts each article to clean Markdown, and keeps a
-**Gemini File Search** store in sync (upload via API, delta only). `ask.py` is the OptiBot assistant:
-Gemini + the required system prompt + File Search over that store.
+**Gemini File Search** store in sync (upload via API, delta only). OptiBot (`bot.py`) is Gemini + the
+required system prompt + File Search over that store, usable from the CLI (`ask.py`) or a local chat UI (`web.py`).
 
 ## Setup
 
@@ -17,7 +17,8 @@ pip install -r requirements-dev.txt
 ```bash
 python main.py                                  # scrape → articles/*.md → sync store, then exit
 python ask.py "How do I add a YouTube video?"   # ask OptiBot (retries, falls back to other models)
-pytest                                          # 23 offline unit tests
+pip install -r requirements-web.txt && python web.py   # chat UI on http://127.0.0.1:8000 (local only)
+pytest                                          # 36 offline unit tests
 
 docker build -t kb-sync .
 docker run --rm -e API_KEY=... kb-sync main.py  # runs once, exits 0
@@ -53,4 +54,7 @@ Logs: _link added after the first scheduled run_ · first full sync: [`logs/firs
 
 ## Sample answer
 
-CLI output for "How do I add a YouTube video?": [`docs/sample_answer.txt`](docs/sample_answer.txt) (screenshot to follow).
+![OptiBot answering "How do I add a YouTube video?" with cited sources](docs/ui-chat.png)
+
+Local chat UI (`web.py`: FastAPI + one static page; multi-turn, last 6 messages sent as context; sources are
+the grounded articles, up to 3). CLI output for the same question: [`docs/sample_answer.txt`](docs/sample_answer.txt).
