@@ -23,7 +23,7 @@ class Article:
     title: str
     html_url: str
     body: str  # HTML
-    updated_at: str  # ISO-8601, as returned by Zendesk
+    updated_at: str  # ISO-8601: Zendesk edited_at (last content edit), else updated_at
 
 
 def _get_json(session: requests.Session, url: str, retries: int = 5) -> dict:
@@ -64,11 +64,13 @@ def fetch_articles(base_url: str, locale: str = "en-us", limit: int = 0) -> list
                         title=(raw.get("title") or "").strip(),
                         html_url=raw["html_url"],
                         body=raw["body"],
-                        updated_at=raw.get("updated_at") or "",
+                        # updated_at also moves on metadata-only changes (labels, bulk edits);
+                        # edited_at only moves when the title/body is edited.
+                        updated_at=raw.get("edited_at") or raw.get("updated_at") or "",
                     )
                 )
                 if limit and len(articles) >= limit:
-                    return articles
-            url = data.get("next_page")
+                    break
+            url = None if limit and len(articles) >= limit else data.get("next_page")
     log.info("Fetched %d published articles from %s", len(articles), base_url)
     return articles
