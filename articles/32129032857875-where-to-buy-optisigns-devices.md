@@ -1,7 +1,7 @@
 # Where to Buy OptiSigns Devices
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/32129032857875-Where-to-Buy-OptiSigns-Devices
-Last updated: 2026-12-08
+Last updated: 2026-12-07
 
 ### In this article, we'll show you where to buy each OptiSigns device, including the new Amazon Signage Display, in the US and around the world.
 

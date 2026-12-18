@@ -1,7 +1,7 @@
 # How to Contact OptiSigns Support
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/35626165056787-How-to-Contact-OptiSigns-Support
-Last updated: 2026-12-07
+Last updated: 2026-12-03
 
 **Email Support:** [support@optisigns.com](mailto:support@optisigns.com)
 

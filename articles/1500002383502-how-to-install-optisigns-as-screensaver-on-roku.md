@@ -1,7 +1,7 @@
 # How to install OptiSigns as Screensaver on Roku
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/1500002383502-How-to-install-OptiSigns-as-Screensaver-on-Roku
-Last updated: 2026-12-10
+Last updated: 2026-11-25
 
 Updated Sep 2023. After Roku OS 12.0.0 updates, Roku is enforcing stricter to power management & screensaver.
 

@@ -1,7 +1,7 @@
 # How to Use the CountUp App
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/360041222994-How-to-Use-the-CountUp-App
-Last updated: 2026-12-15
+Last updated: 2026-12-07
 
 ### In this article, we'll show how to display a count up timer on your digital signs with OptiSigns.
 

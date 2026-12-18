@@ -1,7 +1,7 @@
 # How to use Streaming App with OptiSigns
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/16364134190355-How-to-use-Streaming-App-with-OptiSigns
-Last updated: 2026-12-08
+Last updated: 2026-11-25
 
 Putting a Streaming video on your digital signs screens is easy with OptiSigns.
 

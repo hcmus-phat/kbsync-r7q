@@ -1,7 +1,7 @@
 # How to Use the Waitwhile App
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/11784310183571-How-to-Use-the-Waitwhile-App
-Last updated: 2026-12-16
+Last updated: 2026-12-11
 
 ### In this article, we'll show how to display your Waitwhile waitlist on your digital signs with OptiSigns.
 

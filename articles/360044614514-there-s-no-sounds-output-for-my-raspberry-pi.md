@@ -1,7 +1,7 @@
 # There's no sounds output for my Raspberry Pi
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/360044614514-There-s-no-sounds-output-for-my-Raspberry-Pi
-Last updated: 2026-12-15
+Last updated: 2022-08-11
 
 Make sure you setting audio out to the right output.
 

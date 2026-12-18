@@ -1,7 +1,7 @@
 # Why Does My Screen Show as "Offline" on the Web Portal?
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/360016484473-Why-Does-My-Screen-Show-as-Offline-on-the-Web-Portal
-Last updated: 2026-12-10
+Last updated: 2026-11-25
 
 The OptiSigns Digital Signage application updates the web portal with your screen's status every 30 seconds. If it has not heard from the application after 10 minutes, it will be marked as offline.
 

@@ -1,7 +1,7 @@
 # Audience Intelligence (AI Camera) FAQs
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/360058259834-Audience-Intelligence-AI-Camera-FAQs
-Last updated: 2026-12-15
+Last updated: 2026-11-25
 
 ### OptiSigns Audience Intelligence allows you to tailor your digital signs toward a specific demographic and collect and analyze customer demographic data.
 

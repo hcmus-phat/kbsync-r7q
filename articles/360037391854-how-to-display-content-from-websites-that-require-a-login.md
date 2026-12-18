@@ -1,7 +1,7 @@
 # How to Display Content From Websites That Require a Login
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/360037391854-How-to-Display-Content-From-Websites-That-Require-a-Login
-Last updated: 2026-12-10
+Last updated: 2026-12-04
 
 ### In this article, we'll show the best way to put dashboards, boards and reports that sit behind a login on your digital signs with OptiSigns.
 

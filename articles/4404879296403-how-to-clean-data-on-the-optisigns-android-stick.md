@@ -1,7 +1,7 @@
 # How to Clean Data on the OptiSigns Android Stick
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/4404879296403-How-to-Clean-Data-on-the-OptiSigns-Android-Stick
-Last updated: 2026-09-10
+Last updated: 2025-01-24
 
 This article, it guides you on how to clear data on the Android Stick.
 

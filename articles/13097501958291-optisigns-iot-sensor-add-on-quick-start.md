@@ -1,7 +1,7 @@
 # OptiSigns IoT Sensor Add-on - Quick Start
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/13097501958291-OptiSigns-IoT-Sensor-Add-on-Quick-Start
-Last updated: 2026-12-15
+Last updated: 2026-12-09
 
 ### In this article, we'll show you how to connect an IoT sensor to your screens and change their content when it detects something.
 

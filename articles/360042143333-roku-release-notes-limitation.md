@@ -1,7 +1,7 @@
 # Roku Release Notes & Limitation
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/360042143333-Roku-Release-Notes-Limitation
-Last updated: 2026-12-10
+Last updated: 2026-11-25
 
 Updated Sep 2023. After Roku OS 12.0.0 updates, Roku is enforcing stricter to power management & screensaver.
 

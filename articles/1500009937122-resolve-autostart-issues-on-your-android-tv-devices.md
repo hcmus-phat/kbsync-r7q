@@ -1,7 +1,7 @@
 # Resolve Autostart issues on your Android TV devices
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/1500009937122-Resolve-Autostart-issues-on-your-Android-TV-devices
-Last updated: 2026-09-10
+Last updated: 2024-02-19
 
 Auto Start feature is not working on your devices. The devices give example: Chromecast with Android TV, Mi Stick, HiSense, Sony, and other TV with Android TV
 

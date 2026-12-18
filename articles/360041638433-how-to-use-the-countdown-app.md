@@ -1,7 +1,7 @@
 # How to Use the CountDown App
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/360041638433-How-to-Use-the-CountDown-App
-Last updated: 2026-12-15
+Last updated: 2026-12-07
 
 ### In this article, we'll show how to display a countdown timer on your digital signs with OptiSigns.
 

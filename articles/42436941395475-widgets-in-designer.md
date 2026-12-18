@@ -1,7 +1,7 @@
 # Widgets in Designer
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/42436941395475-Widgets-in-Designer
-Last updated: 2026-12-07
+Last updated: 2026-12-04
 
 ### In this article, we’ll cover all the various Widgets you can add to a design via the Designer app.
 

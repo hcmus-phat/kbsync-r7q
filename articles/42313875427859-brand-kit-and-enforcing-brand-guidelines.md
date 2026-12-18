@@ -1,7 +1,7 @@
 # Brand Kit and Enforcing Brand Guidelines
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/42313875427859-Brand-Kit-and-Enforcing-Brand-Guidelines
-Last updated: 2026-12-15
+Last updated: 2026-11-25
 
 ### In this article, we’ll go over Designer’s Brand Kit options for enforcing brand guidelines across created content.
 

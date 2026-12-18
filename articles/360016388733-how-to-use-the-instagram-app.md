@@ -1,7 +1,7 @@
 # How to Use the Instagram App
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/360016388733-How-to-Use-the-Instagram-App
-Last updated: 2026-12-15
+Last updated: 2026-11-25
 
 ### In this article, we'll show how to display your own Instagram posts on your digital signs with OptiSigns.
 

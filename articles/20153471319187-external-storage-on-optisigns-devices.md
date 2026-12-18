@@ -1,7 +1,7 @@
 # External Storage on OptiSigns Devices
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/20153471319187-External-Storage-on-OptiSigns-Devices
-Last updated: 2026-12-15
+Last updated: 2026-11-25
 
 > **NOTE**
 >

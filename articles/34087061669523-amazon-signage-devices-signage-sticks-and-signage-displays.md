@@ -1,7 +1,7 @@
 # Amazon Signage Devices: Signage Sticks and Signage Displays
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/34087061669523-Amazon-Signage-Devices-Signage-Sticks-and-Signage-Displays
-Last updated: 2026-12-08
+Last updated: 2026-12-07
 
 ### In this article, we'll set up an Amazon Signage Stick or Amazon Signage Display, choose OptiSigns in Amazon Signage Manager, and pair it with your OptiSigns account.
 

@@ -1,7 +1,7 @@
 # About the OnHold Devices Folder
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/1500003244381-About-the-OnHold-Devices-Folder
-Last updated: 2026-11-16
+Last updated: 2026-09-04
 
 ### In this article, we’ll explain the various uses of the OnHold Devices Folder and how it helps with screen management.
 

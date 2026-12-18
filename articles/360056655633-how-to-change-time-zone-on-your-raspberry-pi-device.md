@@ -1,7 +1,7 @@
 # How to Change Time Zone on Your Raspberry Pi device
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/360056655633-How-to-Change-Time-Zone-on-Your-Raspberry-Pi-device
-Last updated: 2026-09-10
+Last updated: 2024-02-19
 
 Your schedule doesn't start or end at the same time as your schedule. The issue may be your device's time zone setting. You can check your device's setting.
 

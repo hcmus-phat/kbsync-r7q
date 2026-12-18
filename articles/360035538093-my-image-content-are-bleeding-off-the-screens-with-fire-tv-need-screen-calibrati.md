@@ -1,7 +1,7 @@
 # My image, content are bleeding off the screens with Fire TV (need screen calibration)
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/360035538093-My-image-content-are-bleeding-off-the-screens-with-Fire-TV-need-screen-calibration
-Last updated: 2026-09-10
+Last updated: 2024-02-01
 
 With Fire TV Stick 4K. You can calibrate the screens to avoid images, content bleeding off the screen.
 

@@ -1,7 +1,7 @@
 # How to Use Coordinate-Based Positioning and Sizing of Elements in OptiSigns' Designer
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/20428606424723-How-to-Use-Coordinate-Based-Positioning-and-Sizing-of-Elements-in-OptiSigns-Designer
-Last updated: 2026-12-15
+Last updated: 2026-11-25
 
 If you want to craft visually appealing and professional designs, achieving pixel-perfect layouts and precise element positioning is essential.
 

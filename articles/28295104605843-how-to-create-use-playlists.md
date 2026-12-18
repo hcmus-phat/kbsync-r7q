@@ -1,7 +1,7 @@
 # How to Create & Use Playlists
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/28295104605843-How-to-Create-Use-Playlists
-Last updated: 2026-12-15
+Last updated: 2026-12-03
 
 ### In this article, we'll show you how to create a playlist, fill it with content, fine-tune how each item plays and push it to your screens.
 

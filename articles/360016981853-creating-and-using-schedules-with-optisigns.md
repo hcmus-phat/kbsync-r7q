@@ -1,7 +1,7 @@
 # Creating and Using Schedules with OptiSigns
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/360016981853-Creating-and-Using-Schedules-with-OptiSigns
-Last updated: 2026-12-04
+Last updated: 2026-12-03
 
 ### In this article, we'll show you how to build a schedule, fill it with one-time and repeating events, and put it on your screens.
 

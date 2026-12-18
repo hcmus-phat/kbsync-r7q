@@ -1,7 +1,7 @@
 # Install/Update OptiSigns player on RPi via script
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/1500009382101-Install-Update-OptiSigns-player-on-RPi-via-script
-Last updated: 2026-12-15
+Last updated: 2024-10-01
 
 You can install/update OptiSigns player on your Raspberry Pi with 1 command line script:
 

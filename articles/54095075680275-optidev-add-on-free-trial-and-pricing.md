@@ -1,7 +1,7 @@
 # OptiDev Add-on - Free Trial and Pricing
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/54095075680275-OptiDev-Add-on-Free-Trial-and-Pricing
-Last updated: 2026-12-15
+Last updated: 2026-12-07
 
 ### In this article, we'll go over how the OptiDev add-on works, what it costs, and how its free trial works.
 

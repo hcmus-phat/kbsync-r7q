@@ -1,7 +1,7 @@
 # How to Use the CAP Alert App
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/6604468198291-How-to-Use-the-CAP-Alert-App
-Last updated: 2026-12-15
+Last updated: 2026-12-07
 
 ### In this article, we'll set up the CAP Alert app, add an alert tone, and test it on your screens.
 

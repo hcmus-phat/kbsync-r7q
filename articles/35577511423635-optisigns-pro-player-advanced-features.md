@@ -1,7 +1,7 @@
 # OptiSigns Pro Player Advanced Features
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/35577511423635-OptiSigns-Pro-Player-Advanced-Features
-Last updated: 2026-12-08
+Last updated: 2026-12-07
 
 ### In this article, we'll show you how to use the advanced features of your OptiSigns Pro or ProMax Player.
 

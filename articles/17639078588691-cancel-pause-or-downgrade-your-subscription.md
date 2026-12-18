@@ -1,7 +1,7 @@
 # Cancel, Pause or Downgrade Your Subscription
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/17639078588691-Cancel-Pause-or-Downgrade-Your-Subscription
-Last updated: 2026-12-08
+Last updated: 2026-12-07
 
 ### In this article, we'll show you how to pause for the off season, move to the Free plan, or cancel your subscription.
 

@@ -1,7 +1,7 @@
 # How to Use the Crypto Index & Crypto Exchange App
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/360049919933-How-to-Use-the-Crypto-Index-Crypto-Exchange-App
-Last updated: 2026-12-16
+Last updated: 2026-11-25
 
 With OptiSigns you can display up to date information on Cryptocurrency market. We offer 2 apps:
 

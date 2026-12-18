@@ -1,7 +1,7 @@
 # How to Use the Currency Exchange App
 
 Article URL: https://support.optisigns.com/hc/en-us/articles/360049156234-How-to-Use-the-Currency-Exchange-App
-Last updated: 2026-12-16
+Last updated: 2026-11-25
 
 With OptiSigns, you can display up to date currency exchange rate on your digital signs.
 
