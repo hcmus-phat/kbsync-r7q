@@ -1,0 +1,56 @@
+# kb-sync: Help Center → Markdown → Gemini File Search
+
+Scrapes the OptiSigns Help Center (Zendesk API), converts each article to clean Markdown, and keeps a
+**Gemini File Search** store in sync (upload via API, delta only). `ask.py` is the OptiBot assistant:
+Gemini + the required system prompt + File Search over that store.
+
+## Setup
+
+```bash
+cp .env.sample .env            # set GEMINI_API_KEY (free key: https://aistudio.google.com/apikey)
+python -m venv .venv && .venv/Scripts/activate      # macOS/Linux: source .venv/bin/activate
+pip install -r requirements-dev.txt
+```
+
+## Run locally
+
+```bash
+python main.py                                  # scrape → articles/*.md → sync store, then exit
+python ask.py "How do I add a YouTube video?"   # ask OptiBot (retries, falls back to other models)
+pytest                                          # 23 offline unit tests
+
+docker build -t kb-sync .
+docker run --rm -e API_KEY=... kb-sync main.py  # runs once, exits 0
+```
+
+`main.py` logs one summary line per run, e.g.
+`RUN SUMMARY added=0 updated=2 skipped=397 deleted=0 failed=0 | embedded files=2 chunks~9 | store active=399`.
+
+## How it works
+
+- **Scrape:** `GET /api/v2/help_center/en-us/articles.json` (paged, with retry/backoff). The API body has
+  no nav/ads/footer to begin with.
+- **Clean:** strip scripts and pasted UI widgets; relative links, in-page anchors and image `src` become absolute
+  `support.optisigns.com` URLs; video iframes become links; single-cell "NOTE/TIP" tables become
+  blockquotes, layout tables are flattened, data tables stay tables; code blocks stay fenced and verbatim.
+  Each file is `<article-id>-<slug>.md` and starts with `# Title`, `Article URL:` and `Last updated:`.
+- **Delta:** no database. Each document in the store carries `article_id` + `content_hash` (SHA-256 of the
+  Markdown) as custom metadata. A run lists the store and compares: new → upload, hash changed → upload new
+  then delete old, same → skip, gone upstream → delete. Content hashes (not `updated_at`) avoid
+  re-uploading articles whose timestamp moved but whose text did not.
+- **Chunking:** File Search's whitespace chunker, **300 words per chunk, 40 words overlap**. Help articles
+  are short step-by-step sections; ~300 words holds one or two steps with their heading, which keeps
+  retrieval precise, and the overlap avoids cutting a step in half. Because this chunker counts
+  whitespace-separated words, the chunk count logged per run is computed locally with the same
+  parameters (the API does not report it). Citations come back with the document's `url` metadata, so
+  every chunk can be cited, not only the first one.
+
+## Daily job
+
+DigitalOcean App Platform **scheduled job** built from this Dockerfile, cron `0 2 * * *`
+(Asia/Ho_Chi_Minh), `GEMINI_API_KEY` set as an encrypted env var.
+Logs: _link added after the first scheduled run_ · first full sync: [`logs/first_full_run.txt`](logs/first_full_run.txt)
+
+## Sample answer
+
+CLI output for "How do I add a YouTube video?": [`docs/sample_answer.txt`](docs/sample_answer.txt) (screenshot to follow).
