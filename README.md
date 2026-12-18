@@ -61,3 +61,11 @@ Latest scheduled run on DigitalOcean: [`logs/do_scheduled_run_2026-12-18.txt`](l
 
 Local chat UI (`web.py`: FastAPI + one static page; multi-turn, last 6 messages sent as context; sources are
 the grounded articles, up to 3). CLI output for the same question: [`docs/sample_answer.txt`](docs/sample_answer.txt).
+
+## Notes
+
+- **Assistant setup:** Google AI Studio's UI cannot attach a File Search store, so the assistant (verbatim system
+  prompt + File Search tool) is defined in code (`bot.py`) and the sanity check runs through `ask.py` / the local UI.
+- **Relative links** are kept, rewritten to absolute Help Center URLs so they still work outside the site and in citations.
+- **Cut for time / next steps:** streamed answers, an automated answer-quality eval set, alerting on failed runs,
+  and a public log URL (DigitalOcean logs need a login, so run logs are committed under `logs/`).

@@ -9,7 +9,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 
-COPY config.py scraper.py converter.py uploader.py main.py bot.py ask.py store_info.py ./
+COPY config.py scraper.py converter.py uploader.py main.py bot.py ask.py ./
 
 # Run as an unprivileged user; it only needs to write the Markdown output.
 RUN useradd --create-home app && chown app /app
