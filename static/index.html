@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OptiBot (demo)</title>
+<script src="https://cdn.jsdelivr.net/npm/marked@18.4.2/lib/marked.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js"></script>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --border: #e3e6eb;
+    --text: #1c2430;
+    --muted: #677385;
+    --accent: #2563eb;
+    --accent-soft: #eaf1ff;
+    --user: #2563eb;
+    --danger: #b42318;
+    --danger-soft: #fef3f2;
+    --radius: 14px;
+    --col: 760px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+  }
+  .wrap { width: 100%; max-width: var(--col); margin: 0 auto; padding: 0 16px; }
+
+  header { background: var(--surface); border-bottom: 1px solid var(--border); flex: none; }
+  header .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+  .logo {
+    width: 34px; height: 34px; border-radius: 10px; flex: none;
+    background: var(--accent); color: #fff; font-weight: 700;
+    display: grid; place-items: center;
+  }
+  .title { flex: 1; min-width: 0; }
+  .title strong { display: block; font-size: 16px; }
+  .title span { display: block; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  button { font: inherit; cursor: pointer; }
+  .ghost {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 9px; padding: 6px 12px; font-size: 14px;
+  }
+  .ghost:hover { background: var(--bg); }
+
+  main { flex: 1; overflow-y: auto; }
+  #messages { padding: 24px 16px 8px; }
+
+  .welcome { text-align: center; padding: 8vh 0 24px; }
+  .welcome .logo { width: 52px; height: 52px; font-size: 22px; border-radius: 14px; margin: 0 auto 16px; }
+  .welcome h1 { font-size: 22px; margin: 0 0 6px; }
+  .welcome p { color: var(--muted); margin: 0 0 24px; }
+  .suggestions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; text-align: left; }
+  .suggestions button {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 12px; padding: 12px 14px; font-size: 14px;
+  }
+  .suggestions button:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+  .msg { display: flex; gap: 10px; margin: 0 0 18px; }
+  .msg.user { justify-content: flex-end; }
+  .msg .avatar { width: 30px; height: 30px; font-size: 14px; border-radius: 9px; margin-top: 2px; }
+  .bubble { max-width: 85%; min-width: 0; }
+  .user .bubble {
+    background: var(--user); color: #fff; padding: 10px 14px;
+    border-radius: var(--radius) var(--radius) 4px var(--radius);
+    white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  .bot .bubble {
+    background: var(--surface); border: 1px solid var(--border); padding: 12px 16px;
+    border-radius: var(--radius) var(--radius) var(--radius) 4px;
+    overflow-wrap: anywhere;
+  }
+  .bot .bubble > :first-child { margin-top: 0; }
+  .bot .bubble > :last-child { margin-bottom: 0; }
+  .bot .bubble p, .bot .bubble ul, .bot .bubble ol { margin: 0 0 10px; }
+  .bot .bubble ul, .bot .bubble ol { padding-left: 22px; }
+  .bot .bubble li { margin: 3px 0; }
+  .bot .bubble a { color: var(--accent); }
+  .bot .bubble code { background: var(--bg); border-radius: 5px; padding: 1px 5px; font-size: 13px; }
+  .bot .bubble pre { background: var(--bg); border-radius: 8px; padding: 10px; overflow-x: auto; }
+  .bot .bubble pre code { padding: 0; }
+
+  .sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px; }
+  .sources .label { color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+  .sources ol { margin: 0; padding-left: 20px; }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+
+  .typing { color: var(--muted); font-style: italic; }
+  .typing::after { content: ""; animation: dots 1.2s steps(4) infinite; }
+  @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+
+  .bot.error .bubble { background: var(--danger-soft); border-color: #fecdca; color: var(--danger); }
+  .bot.error button {
+    margin-top: 8px; border: 1px solid #fda29b; background: #fff; color: var(--danger);
+    border-radius: 8px; padding: 4px 12px; font-size: 13px;
+  }
+
+  footer { background: var(--surface); border-top: 1px solid var(--border); flex: none; }
+  footer .wrap { padding-top: 12px; padding-bottom: 12px; }
+  form { display: flex; gap: 8px; align-items: flex-end; }
+  textarea {
+    flex: 1; resize: none; font: inherit; color: var(--text);
+    border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px;
+    max-height: 160px; outline: none; background: var(--surface);
+  }
+  textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  #send {
+    border: 0; background: var(--accent); color: #fff; border-radius: 12px;
+    padding: 0 18px; height: 44px; font-weight: 600;
+  }
+  #send:disabled { opacity: .45; cursor: not-allowed; }
+  .hint { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .hint .over { color: var(--danger); font-weight: 600; }
+
+  @media (max-width: 560px) {
+    .suggestions { grid-template-columns: 1fr; }
+    .bubble { max-width: 92%; }
+    .msg .avatar { display: none; }
+    .hint .keys { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo" aria-hidden="true">O</div>
+    <div class="title">
+      <strong>OptiBot (demo)</strong>
+      <span>Answers from the OptiSigns Help Center</span>
+    </div>
+    <button type="button" class="ghost" id="new-chat">New chat</button>
+  </div>
+</header>
+
+<main id="scroller">
+  <div class="wrap" id="messages" aria-live="polite"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <form id="composer">
+      <textarea id="input" rows="1" placeholder="Ask a question about OptiSigns…" aria-label="Your question" autofocus></textarea>
+      <button type="submit" id="send" disabled>Send</button>
+    </form>
+    <div class="hint">
+      <span class="keys">Enter to send · Shift+Enter for a new line</span>
+      <span id="counter"></span>
+    </div>
+  </div>
+</footer>
+
+<template id="welcome-tpl">
+  <div class="welcome">
+    <div class="logo" aria-hidden="true">O</div>
+    <h1>Hi, I'm OptiBot 👋</h1>
+    <p>Ask me anything about setting up and using OptiSigns.</p>
+    <div class="suggestions">
+      <button type="button">How do I add a YouTube video?</button>
+      <button type="button">How do I pair a new screen?</button>
+      <button type="button">What file types can I upload?</button>
+      <button type="button">How do I schedule content?</button>
+    </div>
+  </div>
+</template>
+
+<script>
+(() => {
+  const MAX_CHARS = 1000;
+  const HISTORY_SENT = 6;
+
+  const $messages = document.getElementById("messages");
+  const $scroller = document.getElementById("scroller");
+  const $form = document.getElementById("composer");
+  const $input = document.getElementById("input");
+  const $send = document.getElementById("send");
+  const $counter = document.getElementById("counter");
+
+  let history = [];   // [{role: "user"|"assistant", content}]
+  let busy = false;
+
+  if (window.DOMPurify) {
+    DOMPurify.addHook("afterSanitizeAttributes", node => {
+      if (node.tagName === "A") { node.setAttribute("target", "_blank"); node.setAttribute("rel", "noopener noreferrer"); }
+    });
+  }
+
+  function renderMarkdown(text) {
+    if (window.marked && window.DOMPurify) {
+      return DOMPurify.sanitize(marked.parse(text, { breaks: true, gfm: true }));
+    }
+    const div = document.createElement("div");   // CDN unavailable: show plain text safely
+    div.style.whiteSpace = "pre-wrap";
+    div.textContent = text;
+    return div.outerHTML;
+  }
+
+  function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function scrollDown() { $scroller.scrollTop = $scroller.scrollHeight; }
+
+  function addMessage(role, extraClass) {
+    const row = el("div", `msg ${role}${extraClass ? " " + extraClass : ""}`);
+    if (role === "bot") {
+      const avatar = el("div", "logo avatar", "O");
+      avatar.setAttribute("aria-hidden", "true");
+      row.appendChild(avatar);
+    }
+    const bubble = el("div", "bubble");
+    row.appendChild(bubble);
+    $messages.appendChild(row);
+    scrollDown();
+    return { row, bubble };
+  }
+
+  function showWelcome() {
+    $messages.replaceChildren(document.getElementById("welcome-tpl").content.cloneNode(true));
+    $messages.querySelectorAll(".suggestions button").forEach(b =>
+      b.addEventListener("click", () => send(b.textContent)));
+  }
+
+  function renderAnswer(bubble, data) {
+    bubble.innerHTML = renderMarkdown(data.answer || "Sorry, I couldn't find an answer in the Help Center docs.");
+    if (data.sources && data.sources.length) {
+      const box = el("div", "sources");
+      box.appendChild(el("div", "label", "Sources"));
+      const list = el("ol");
+      data.sources.forEach(s => {
+        const a = el("a", null, s.title);
+        a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.title = s.url;
+        const li = el("li"); li.appendChild(a); list.appendChild(li);
+      });
+      box.appendChild(list);
+      bubble.appendChild(box);
+    }
+  }
+
+  async function ask(question, priorHistory) {
+    const { row, bubble } = addMessage("bot");
+    bubble.appendChild(el("span", "typing", "OptiBot is typing"));
+    setBusy(true);
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question, history: priorHistory.slice(-HISTORY_SENT) }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const detail = typeof data.detail === "string" ? data.detail : "That question couldn't be processed.";
+        throw new Error(detail);
+      }
+      renderAnswer(bubble, data);
+      history.push({ role: "assistant", content: data.answer || "" });
+    } catch (err) {
+      row.classList.add("error");
+      const msg = err instanceof TypeError ? "Can't reach the server. Is web.py still running?" : err.message;
+      bubble.replaceChildren(el("div", null, msg));
+      const retry = el("button", null, "Retry");
+      retry.type = "button";
+      retry.addEventListener("click", () => { row.remove(); ask(question, priorHistory); });
+      bubble.appendChild(retry);
+    } finally {
+      setBusy(false);
+      scrollDown();
+    }
+  }
+
+  function send(text) {
+    const question = text.trim();
+    if (!question || busy || question.length > MAX_CHARS) return;
+    if (!history.length) $messages.replaceChildren();
+    const prior = history.slice();
+    history.push({ role: "user", content: question });
+    addMessage("user").bubble.textContent = question;
+    $input.value = "";
+    updateInput();
+    ask(question, prior);
+  }
+
+  function setBusy(value) {
+    busy = value;
+    updateInput();
+  }
+
+  function updateInput() {
+    $input.style.height = "auto";
+    $input.style.height = Math.min($input.scrollHeight, 160) + "px";
+    const len = $input.value.trim().length;
+    $send.disabled = busy || len === 0 || len > MAX_CHARS;
+    $counter.textContent = len > MAX_CHARS * 0.8 ? `${len} / ${MAX_CHARS}` : "";
+    $counter.className = len > MAX_CHARS ? "over" : "";
+  }
+
+  $form.addEventListener("submit", e => { e.preventDefault(); send($input.value); });
+  $input.addEventListener("input", updateInput);
+  $input.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); send($input.value); }
+  });
+  document.getElementById("new-chat").addEventListener("click", () => {
+    if (busy) return;
+    history = [];
+    showWelcome();
+    $input.focus();
+  });
+
+  showWelcome();
+})();
+</script>
+</body>
+</html>
