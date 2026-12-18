@@ -1,10 +1,15 @@
 """Daily job: scrape the Help Center, convert to Markdown, sync the delta to Gemini File Search.
 
 Exit code 0 on success, 1 if anything failed (so the scheduler marks the run as failed).
+
+    python main.py                          # full run (what the daily job does)
+    python main.py --limit 5 --out demo     # quick try: 5 articles into demo/, deletes nothing in the store
 """
 
 from __future__ import annotations
 
+import argparse
+import dataclasses
 import json
 import logging
 import sys
@@ -33,8 +38,12 @@ def write_markdown(articles, out_dir: Path) -> int:
     return len(wanted)
 
 
-def run() -> int:
+def run(limit: int | None = None, out: str | None = None) -> int:
     cfg = load_config()
+    if limit is not None:
+        cfg = dataclasses.replace(cfg, max_articles=limit)
+    if out is not None:
+        cfg = dataclasses.replace(cfg, output_dir=out)
     started = time.monotonic()
     if not cfg.gemini_api_key:
         log.error("GEMINI_API_KEY (or API_KEY) is not set")
@@ -81,12 +90,16 @@ def run() -> int:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Scrape the Help Center and sync the delta to File Search.")
+    parser.add_argument("--limit", type=int, help="only the first N articles (default: MAX_ARTICLES, 0 = all)")
+    parser.add_argument("--out", help="folder for the Markdown files (default: OUTPUT_DIR, articles)")
+    args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)-7s %(name)s: %(message)s",
                         stream=sys.stdout)
     for noisy in ("httpx", "httpx2", "httpcore"):  # the SDK logs every HTTP request otherwise
         logging.getLogger(noisy).setLevel(logging.WARNING)
     try:
-        code = run()
+        code = run(args.limit, args.out)
     except Exception:
         log.exception("Run failed")
         code = 1

@@ -16,6 +16,8 @@ pip install -r requirements-dev.txt
 
 ```bash
 python main.py                                  # scrape → articles/*.md → sync store, then exit
+python main.py --limit 5 --out demo_out         # quick try on 5 articles (never deletes from the store)
+python store_info.py [article_id]               # read-only: what the next sync would do / hashes of one article
 python ask.py "How do I add a YouTube video?"   # ask OptiBot (retries, falls back to other models)
 pip install -r requirements-web.txt && python web.py   # chat UI on http://127.0.0.1:8000 (local only)
 pytest                                          # 38 offline unit tests

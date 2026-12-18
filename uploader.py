@@ -261,6 +261,9 @@ def sync(store: Store, local_docs: list[LocalDoc], max_words: int, overlap: int,
     """Apply the delta. `allow_delete=False` (partial scrape) keeps docs missing locally."""
     plan = plan_sync(local_docs, store.list_documents())
     result = SyncResult(skipped=len(plan.skipped))
+    if not allow_delete and plan.to_delete:
+        log.info("Partial scrape: keeping %d store documents not seen in this run", len(plan.to_delete))
+        plan.to_delete = []
     log.info("Plan: add=%d update=%d skip=%d delete=%d duplicates=%d unmanaged=%d",
              len(plan.to_add), len(plan.to_update), len(plan.skipped), len(plan.to_delete),
              len(plan.duplicates), len(plan.unmanaged))
@@ -303,9 +306,6 @@ def sync(store: Store, local_docs: list[LocalDoc], max_words: int, overlap: int,
                 log.info("added   %s (%d chunks)", doc.path.name, chunks)
         log.info("Progress: %d/%d uploads processed", min(start + batch_size, len(work)), len(work))
 
-    if not allow_delete and plan.to_delete:
-        log.info("Partial scrape: keeping %d documents not seen in this run", len(plan.to_delete))
-        plan.to_delete = []
     for r in plan.to_delete + plan.duplicates:
         store.delete(r.name)
         if r in plan.to_delete:
