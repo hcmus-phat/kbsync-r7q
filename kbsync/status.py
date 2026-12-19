@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from google import genai
+
 from .bot import find_store
 from .config import load_config
 from .uploader import RemoteDoc, load_local_docs, plan_sync
@@ -18,8 +20,6 @@ def short(h: str | None) -> str:
 
 
 def show(article_id: str | None = None) -> int:
-    from google import genai
-
     cfg = load_config()
     client = genai.Client(api_key=cfg.gemini_api_key)
     store_name = find_store(client, cfg.store_display_name, cfg.store_name)

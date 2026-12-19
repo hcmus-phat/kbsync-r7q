@@ -10,6 +10,9 @@ import re
 import time
 from urllib.parse import unquote, urlparse
 
+from google import genai
+from google.genai import errors, types
+
 from .config import Config, load_config
 
 log = logging.getLogger("bot")
@@ -64,8 +67,6 @@ def sources_from(response, limit: int = 3) -> list[dict]:
 
 def generate(client, models: list[str], contents, config, attempts: int = 3, sleep=time.sleep):
     """Try each model in turn; retry transient errors with backoff. Returns (model, response)."""
-    from google.genai import errors
-
     last_error: Exception | None = None
     for model in models:
         for attempt in range(1, attempts + 1):
@@ -102,8 +103,6 @@ class Bot:
     def __init__(self, cfg: Config | None = None, client=None):
         self.cfg = cfg or load_config()
         if client is None:
-            from google import genai
-
             if not self.cfg.gemini_api_key:
                 raise RuntimeError("GEMINI_API_KEY (or API_KEY) is not set")
             client = genai.Client(api_key=self.cfg.gemini_api_key)
@@ -118,8 +117,6 @@ class Bot:
         return self._store
 
     def _config(self):
-        from google.genai import types
-
         return types.GenerateContentConfig(
             system_instruction=SYSTEM_PROMPT,
             tools=[types.Tool(file_search=types.FileSearch(file_search_store_names=[self.store]))],

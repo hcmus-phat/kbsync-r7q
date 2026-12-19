@@ -12,6 +12,8 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+from google import genai
+
 from .config import load_config
 from .converter import article_filename, article_to_markdown
 from .scraper import fetch_articles
@@ -55,8 +57,6 @@ def run(limit: int | None = None, out: str | None = None) -> int:
     log.info("Wrote %d Markdown files to %s/ (%d words, ~%d chunks at %d words/%d overlap)",
              written, out_dir, sum(d.words for d in local_docs), total_chunks,
              cfg.chunk_max_words, cfg.chunk_overlap_words)
-
-    from google import genai  # imported late so --help style failures stay cheap
 
     client = genai.Client(api_key=cfg.gemini_api_key)
     store = GeminiStore.find_or_create(client, cfg.store_display_name, cfg.store_name,

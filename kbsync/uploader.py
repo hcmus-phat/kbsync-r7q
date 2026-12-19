@@ -24,6 +24,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable, Protocol
 
+from google.genai import errors
+
 log = logging.getLogger(__name__)
 
 
@@ -188,8 +190,6 @@ class GeminiStore:
 
     # -- retry wrapper for rate limits / transient errors ------------------
     def _call(self, fn, *args, **kwargs):
-        from google.genai import errors
-
         for attempt in range(1, self.max_retries + 1):
             try:
                 return fn(*args, **kwargs)
