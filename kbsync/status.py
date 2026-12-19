@@ -1,24 +1,23 @@
-"""Look inside the File Search store and compare it with the local Markdown files (read-only).
+"""Read-only view of the File Search store compared with the local Markdown files.
 
-    python store_info.py                 # what would the next sync do? (new / changed / same / removed)
-    python store_info.py 360051014713    # one article: local hash vs the hash stored in its metadata
+show()                -> what the next sync would do (new / changed / same / removed)
+show("360051014713")  -> one article: local hash vs the hash stored in its metadata
 """
 
 from __future__ import annotations
 
-import sys
 from pathlib import Path
 
-from bot import find_store
-from config import load_config
-from uploader import RemoteDoc, load_local_docs, plan_sync
+from .bot import find_store
+from .config import load_config
+from .uploader import RemoteDoc, load_local_docs, plan_sync
 
 
 def short(h: str | None) -> str:
     return (h or "-")[:16] + ("…" if h else "")
 
 
-def main(argv: list[str]) -> int:
+def show(article_id: str | None = None) -> int:
     from google import genai
 
     cfg = load_config()
@@ -35,8 +34,7 @@ def main(argv: list[str]) -> int:
     print(f'Store  {store_name} ("{cfg.store_display_name}"): {len(raw)} documents, {active} active')
     print(f"Local  {cfg.output_dir}/: {len(local)} Markdown files\n")
 
-    if argv:  # one article in detail
-        article_id = argv[0]
+    if article_id:  # one article in detail
         mine = next((d for d in local if d.article_id == article_id), None)
         theirs = [d for d in raw if meta[d.name].get("article_id") == article_id]
         print(f"Article {article_id}")
@@ -78,6 +76,3 @@ def main(argv: list[str]) -> int:
                 print(f"      {n}")
     return 0
 
-
-if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))

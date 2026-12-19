@@ -1,4 +1,4 @@
-from converter import _absolute_url, article_filename, article_to_markdown, slugify
+from kbsync.converter import _absolute_url, article_filename, article_to_markdown, slugify
 
 URL = "https://support.optisigns.com/hc/en-us/articles/123-Some-Article"
 

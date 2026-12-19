@@ -1,8 +1,8 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from bot import AllModelsFailed
-from web import app, get_bot
+from kbsync.bot import AllModelsFailed
+from kbsync.web.app import app, get_bot
 
 
 class StubBot:

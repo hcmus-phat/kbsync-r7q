@@ -1,8 +1,15 @@
 # kb-sync: Help Center → Markdown → Gemini File Search
 
 Scrapes the OptiSigns Help Center (Zendesk API), converts each article to clean Markdown, and keeps a
-**Gemini File Search** store in sync (upload via API, delta only). OptiBot (`bot.py`) is Gemini + the
-required system prompt + File Search over that store, usable from the CLI (`ask.py`) or a local chat UI (`web.py`).
+**Gemini File Search** store in sync (upload via API, delta only). OptiBot is Gemini + the
+required system prompt + File Search over that store, usable from the CLI or a local chat UI.
+
+```
+main.py              the only entry point (daily job by default; ask / status / web commands)
+kbsync/              config · scraper · converter · uploader (delta sync) · job · bot · ask · status
+kbsync/web/          chat UI: FastAPI app + static/index.html
+tests/  articles/  logs/  docs/  .do/app.yaml (DigitalOcean spec)
+```
 
 ## Setup
 
@@ -17,9 +24,9 @@ pip install -r requirements-dev.txt
 ```bash
 python main.py                                  # scrape → articles/*.md → sync store, then exit
 python main.py --limit 5 --out demo_out         # quick try on 5 articles (never deletes from the store)
-python store_info.py [article_id]               # read-only: what the next sync would do / hashes of one article
-python ask.py "How do I add a YouTube video?"   # ask OptiBot (retries, falls back to other models)
-pip install -r requirements-web.txt && python web.py   # chat UI on http://127.0.0.1:8000 (local only)
+python main.py status [article_id]              # read-only: what the next sync would do / hashes of one article
+python main.py ask "How do I add a YouTube video?"   # ask OptiBot (retries, falls back to other models)
+pip install -r requirements-web.txt && python main.py web   # chat UI on http://127.0.0.1:8000 (local only)
 pytest                                          # 38 offline unit tests
 
 docker build -t kb-sync .
@@ -59,13 +66,13 @@ Latest scheduled run on DigitalOcean: [`logs/do_scheduled_run_2026-12-18.txt`](l
 
 ![OptiBot answering "How do I add a YouTube video?" with cited sources](docs/ui-chat.png)
 
-Local chat UI (`web.py`: FastAPI + one static page; multi-turn, last 6 messages sent as context; sources are
+Local chat UI (`python main.py web`: FastAPI + one static page; multi-turn, last 6 messages sent as context; sources are
 the grounded articles, up to 3). CLI output for the same question: [`docs/sample_answer.txt`](docs/sample_answer.txt).
 
 ## Notes
 
 - **Assistant setup:** Google AI Studio's UI cannot attach a File Search store, so the assistant (verbatim system
-  prompt + File Search tool) is defined in code (`bot.py`) and the sanity check runs through `ask.py` / the local UI.
+  prompt + File Search tool) is defined in code (`kbsync/bot.py`) and the sanity check runs through `main.py ask` / the local UI.
 - **Relative links** are kept, rewritten to absolute Help Center URLs so they still work outside the site and in citations.
 - **Cut for time / next steps:** streamed answers, an automated answer-quality eval set, alerting on failed runs,
   and a public log URL (DigitalOcean logs need a login, so run logs are committed under `logs/`).

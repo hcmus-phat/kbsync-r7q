@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from uploader import LocalDoc, RemoteDoc, estimate_chunks, load_local_docs, plan_sync, sync
+from kbsync.uploader import LocalDoc, RemoteDoc, estimate_chunks, load_local_docs, plan_sync, sync
 
 
 def local(article_id: str, h: str, words: int = 100) -> LocalDoc:

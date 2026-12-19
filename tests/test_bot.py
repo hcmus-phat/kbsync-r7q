@@ -3,8 +3,8 @@ from types import SimpleNamespace as NS
 import pytest
 from google.genai import errors
 
-from bot import AllModelsFailed, Bot, build_contents, generate, sources_from, title_from_url
-from config import load_config
+from kbsync.bot import AllModelsFailed, Bot, build_contents, generate, sources_from, title_from_url
+from kbsync.config import load_config
 
 YT = "https://support.optisigns.com/hc/en-us/articles/360051014713-How-to-Use-YouTube-with-OptiSigns"
 

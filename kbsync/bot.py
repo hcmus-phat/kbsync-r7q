@@ -1,6 +1,6 @@
 """OptiBot core: Gemini + the verbatim system prompt + File Search over the synced store.
 
-Shared by the CLI (ask.py) and the local chat UI (web.py).
+Shared by the CLI (`main.py ask`) and the local chat UI (`main.py web`).
 """
 
 from __future__ import annotations
@@ -10,7 +10,7 @@ import re
 import time
 from urllib.parse import unquote, urlparse
 
-from config import Config, load_config
+from .config import Config, load_config
 
 log = logging.getLogger("bot")
 

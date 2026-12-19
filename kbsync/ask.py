@@ -1,18 +1,13 @@
-"""Ask OptiBot a question from the command line.
-
-Usage:  python ask.py "How do I add a YouTube video?"
-"""
+"""Ask OptiBot one question and print the answer with its cited Article URLs."""
 
 from __future__ import annotations
 
-import logging
 import sys
 
-from bot import AllModelsFailed, Bot
+from .bot import AllModelsFailed, Bot
 
 
 def ask(question: str) -> int:
-    logging.basicConfig(level=logging.WARNING, format="%(message)s", stream=sys.stderr)
     try:
         reply = Bot().answer(question)
     except AllModelsFailed as exc:
@@ -26,6 +21,3 @@ def ask(question: str) -> int:
             print(f"Article URL: {src['url']}")
     return 0
 
-
-if __name__ == "__main__":
-    sys.exit(ask(" ".join(sys.argv[1:]) or "How do I add a YouTube video?"))

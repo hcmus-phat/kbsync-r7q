@@ -1,7 +1,4 @@
-"""Local chat UI for OptiBot.
-
-Run:  python web.py   ->  http://127.0.0.1:8000   (PORT env var to change the port)
-"""
+"""Local chat UI for OptiBot: POST /api/chat + one static page. Started by `python main.py web`."""
 
 from __future__ import annotations
 
@@ -15,7 +12,7 @@ from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field, field_validator
 
-from bot import AllModelsFailed, Bot
+from ..bot import AllModelsFailed, Bot
 
 log = logging.getLogger("web")
 STATIC = Path(__file__).parent / "static"
@@ -80,10 +77,8 @@ def chat(req: ChatRequest, bot: Bot = Depends(get_bot)) -> ChatResponse:
     return ChatResponse(answer=reply["text"], sources=reply["sources"], model=reply["model"])
 
 
-if __name__ == "__main__":
+def serve() -> None:
+    """Serve on localhost only (PORT env var to change the port)."""
     import uvicorn
 
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
-    for noisy in ("httpx", "httpx2", "httpcore"):
-        logging.getLogger(noisy).setLevel(logging.WARNING)
     uvicorn.run(app, host="127.0.0.1", port=int(os.getenv("PORT", "8000")))

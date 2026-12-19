@@ -1,4 +1,4 @@
-import scraper
+from kbsync import scraper
 
 
 def page(ids, next_page=None, **extra):
